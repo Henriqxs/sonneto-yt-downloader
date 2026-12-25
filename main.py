@@ -25,10 +25,6 @@ def encerramento():
     console.print("[bold green]Sonneto encerrado com sucesso. Até mais!")
 
 
-def limpa_terminal():
-    console.clear()
-
-
 def validar_url(url):
     try:
         resultado = urlparse(url)
@@ -55,14 +51,25 @@ def validar_url(url):
 def opt1():
     link = Prompt.ask("[bold white]Insira aqui o link da musica:[/bold white] ")
 
-    print(f"[green]Link recebido: {link}[/green]\n")
+    retorno = validar_url(link)
+
+    if retorno == True:
+        print("[bold green]URL válida![/bold green]")
+    else: 
+        while True:
+            print("[bold red]URL inválida!")
+
+            link = Prompt.ask("[bold white]Insira aqui um link válido:[/bold white] ")
+            retorno = validar_url(link)
+
+            if retorno == True:
+                print("[bold green]URL válida![/bold green]")
+                break
 
     Prompt.ask("Pressione ENTER para voltar ao menu", default="")
-    limpa_terminal()
 
 
 def menu():
-    limpa_terminal()
 
     while True:
         print("[bold white] 1 - Baixar nova música [/bold white]")
@@ -80,11 +87,9 @@ def menu():
 
 
         if choice == 1:
-            limpa_terminal()
             opt1()
 
         if choice == 0:
-            limpa_terminal()
             encerramento()
             break
 
