@@ -4,6 +4,8 @@ from rich.console import Console
 from rich.prompt import Prompt
 import time
 
+from  urllib.parse import urlparse, parse_qs
+
 
 console = Console()
 
@@ -25,6 +27,29 @@ def encerramento():
 
 def limpa_terminal():
     console.clear()
+
+
+def validar_url(url):
+    try:
+        resultado = urlparse(url)
+    except ValueError:
+        return False
+    
+    parametros = parse_qs(resultado.query)
+
+    if (resultado.scheme == "https") and \
+        (resultado.netloc == "www.youtube.com" or resultado.netloc == "youtube.com") and \
+        (resultado.path == "/watch") and \
+        ("v" in parametros and parametros["v"][0] != ""):
+            return True
+
+    elif (resultado.scheme == "https") and \
+        (resultado.netloc == "youtu.be") and \
+        (resultado.path[1:] != "") and \
+        ("/" not in resultado.path[1:]):
+            return True
+    else:
+        return False
 
 
 def opt1():
@@ -65,3 +90,5 @@ def menu():
 
 inicializacao()
 menu()
+
+
