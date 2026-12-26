@@ -6,7 +6,7 @@ import time
 
 from  urllib.parse import urlparse, parse_qs
 
-
+caracteres_proibidos = ['\\', '/', ':', '*', '?', '"', '<', '>', '|']   # // -> /
 console = Console()
 
 #functions
@@ -23,6 +23,10 @@ def encerramento():
     with console.status("[bold red]Encerrando o programa", spinner="dots"):
         time.sleep(3)
     console.print("[bold green]Sonneto encerrado com sucesso. Até mais!")
+
+
+def linhas():
+    print("--------------------------------------------")
 
 
 def validar_url(url):
@@ -48,25 +52,60 @@ def validar_url(url):
         return False
 
 
-def opt1():
-    link = Prompt.ask("[bold white]Insira aqui o link da musica:[/bold white] ")
+def verificar_vazio(nome_mp3):
+    if nome_mp3 == "":
+        return True
+    else:
+        return False
+    
+def verificar_caractere(nome_mp3, caracteres_proibidos):
+    for c in caracteres_proibidos:
+        if c in nome_mp3:
+            return True
+        
+    return False
 
+def validar_nome_arquivo(nome_mp3):
+    if (verificar_vazio(nome_mp3) == True):
+        return False
+    
+    if (verificar_caractere(nome_mp3, caracteres_proibidos) == True):
+        return False
+    
+    return True         # nome válido
+
+
+def opt1():
+    linhas()
+
+    link = Prompt.ask("[bold white]Insira aqui o link da musica[/bold white] ")
     retorno = validar_url(link)
 
-    if retorno == True:
-        print("[bold green]URL válida![/bold green]")
-    else: 
-        while True:
-            print("[bold red]URL inválida!")
-
-            link = Prompt.ask("[bold white]Insira aqui um link válido:[/bold white] ")
+    while True:
+        if retorno == True:
+            print("[bold green]url valida[/bold green]")
+            linhas()
+            break
+        else:
+            print("[bold red]url invalida[/bold red]")
+            link = Prompt.ask("[bold white]Insira aqui um link válido[/bold white] ")
             retorno = validar_url(link)
 
-            if retorno == True:
-                print("[bold green]URL válida![/bold green]")
-                break
+    nome_mp3 = Prompt.ask("[italic blue]Insira o nome que será dado ao arquivo[/italic blue]").strip()
+    retorno = validar_nome_arquivo(nome_mp3)
 
-    Prompt.ask("Pressione ENTER para voltar ao menu", default="")
+    while True:
+        if (retorno == True):
+            print("[bold green]Nome válido![/bold green]")
+            linhas()
+            break
+        else:
+            print("[bold red]Nome invalido[/bold red]")
+            nome_mp3 = Prompt.ask("[italic blue]Insira o nome que será dado ao arquivo: [/italic blue]").strip()
+            retorno = validar_nome_arquivo(nome_mp3)
+
+
+    Prompt.ask("[italic white]Pressione ENTER para voltar ao menu[/italic white]", default="")
 
 
 def menu():
